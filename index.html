@@ -2,24 +2,23 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- maximum-scale=1: 입력칸을 눌러도 아이폰이 확대하지 않게 -->
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!-- maximum-scale=1: 입력칸을 눌러도 아이폰이 확대하지 않게.
+     viewport-fit=cover 는 쓰지 않음: 화면이 노치·상단바 밑까지 늘어나 제목이 겹쳐 보임 -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#1F6B52">
 <!-- 홈 화면에 추가하면 주소창 없이 전체 화면 앱처럼 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- 상태바는 내용 위에 겹치지 않는 기본형 (색은 theme-color 초록) -->
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="한방쀼 일정공유">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-512.png">
 <title>한방쀼 일정공유</title>
 <style>
   html,body{margin:0;height:100%;background:#EDF0EC;overflow:hidden;-webkit-text-size-adjust:100%}
-  /* 노치(상태바) 영역은 제목 띠와 같은 초록, 홈바 영역은 앱 배경색 */
-  .sb{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#1F6B52}
-  iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);
-    width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;display:block}
+  /* 안전 영역 안에서만 그림 (노치·다이내믹 아일랜드·홈바와 겹치지 않게) */
+  iframe{position:fixed;left:0;right:0;top:0;bottom:0;width:100%;height:100%;height:100dvh;border:0;display:block}
   /* 키가 없을 때(예: 홈 화면 앱을 처음 열 때) 한 번만 입력 */
   .key{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;color:#18231E}
   .key.on{display:flex}
@@ -30,7 +29,6 @@
 </style>
 </head>
 <body>
-<div class="sb"></div>
 <iframe id="app" title="한방쀼 일정공유" allow="clipboard-write"></iframe>
 <div class="key" id="key">
   <form id="keyForm">

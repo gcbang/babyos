@@ -46,6 +46,13 @@
   try{ if(k) localStorage.setItem('babyos.k',k); else k=localStorage.getItem('babyos.k')||''; }catch(e){}
   if(k) open_(k);
   else document.getElementById('key').classList.add('on');
+  // 앱 데이터 저장본 보관: 아이폰 Safari는 안쪽(Google) 화면의 저장소를 지우므로 이 페이지가 대신 보관했다가 다음에 열 때 넘겨줌
+  var APP_ORIGIN=/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+  window.addEventListener('message',function(e){
+    if(!APP_ORIGIN.test(e.origin)||!e.data)return;
+    if(e.data.babyos==='put'&&typeof e.data.data==='string'){try{localStorage.setItem('babyos.cache',e.data.data)}catch(x){}}
+    else if(e.data.babyos==='get'){var v='';try{v=localStorage.getItem('babyos.cache')||''}catch(x){}if(v&&e.source)e.source.postMessage({babyos:'cache',data:v},e.origin)}
+  });
   document.getElementById('keyForm').addEventListener('submit',function(e){
     e.preventDefault();var v=document.getElementById('keyIn').value.trim();if(!v)return;
     try{localStorage.setItem('babyos.k',v)}catch(x){}

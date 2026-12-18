@@ -10,7 +10,8 @@
 <title>Baby OS</title>
 <style>
   html,body{margin:0;height:100%;background:#EDF0EC;overflow:hidden}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  /* 모바일 주소창·툴바에 가려지지 않게 실제 보이는 높이(dvh) 사용 */
+  iframe{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;border:0;display:block}
 </style>
 </head>
 <body>

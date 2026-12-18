@@ -16,6 +16,13 @@
 </head>
 <body>
 <!-- Apps Script 웹 앱을 화면 가득 띄우는 페이지 (Apps Script 안내줄·여백 없이 쓰려고) -->
-<iframe src="https://script.google.com/macros/s/AKfycbz5TyKPy5y78C5rgUsaSUwdsFUQES1jyzyNA-i1gaV8nKVyhaKbav7-KIFN-jiSoWam/exec" title="Baby OS" allow="clipboard-write"></iframe>
+<iframe id="app" title="Baby OS" allow="clipboard-write"></iframe>
+<script>
+  // 주소 뒤 #k=키 로 열면 키를 이 기기에 기억 (키는 GitHub에 올라가지 않음)
+  var APP='https://script.google.com/macros/s/AKfycbz5TyKPy5y78C5rgUsaSUwdsFUQES1jyzyNA-i1gaV8nKVyhaKbav7-KIFN-jiSoWam/exec';
+  var k=(location.hash.match(/k=([^&]+)/)||[])[1]||'';
+  try{ if(k) localStorage.setItem('babyos.k',k); else k=localStorage.getItem('babyos.k')||''; }catch(e){}
+  document.getElementById('app').src=APP+'?k='+encodeURIComponent(k);
+</script>
 </body>
 </html>

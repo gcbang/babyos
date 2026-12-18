@@ -2,27 +2,57 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#EDF0EC">
+<!-- maximum-scale=1: 입력칸을 눌러도 아이폰이 확대하지 않게 -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F6B52">
+<!-- 홈 화면에 추가하면 주소창 없이 전체 화면 앱처럼 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="한방쀼 일정공유">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
 <title>한방쀼 일정공유</title>
 <style>
-  html,body{margin:0;height:100%;background:#EDF0EC;overflow:hidden}
-  /* 모바일 주소창·툴바에 가려지지 않게 실제 보이는 높이(dvh) 사용 */
-  iframe{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;border:0;display:block}
+  html,body{margin:0;height:100%;background:#EDF0EC;overflow:hidden;-webkit-text-size-adjust:100%}
+  /* 노치(상태바) 영역은 제목 띠와 같은 초록, 홈바 영역은 앱 배경색 */
+  .sb{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#1F6B52}
+  iframe{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);
+    width:100%;height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;display:block}
+  /* 키가 없을 때(예: 홈 화면 앱을 처음 열 때) 한 번만 입력 */
+  .key{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;color:#18231E}
+  .key.on{display:flex}
+  .key form{width:100%;max-width:340px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 24px -10px rgba(0,0,0,.3)}
+  .key h1{margin:0 0 6px;font-size:18px}.key p{margin:0 0 14px;color:#5F6F68;font-size:14px}
+  .key input{width:100%;box-sizing:border-box;height:46px;border:1.5px solid #1F6B52;border-radius:12px;padding:0 12px;font-size:16px}
+  .key button{margin-top:10px;width:100%;height:46px;border:0;border-radius:12px;background:#1F6B52;color:#fff;font-size:16px;font-weight:700}
 </style>
 </head>
 <body>
-<!-- Apps Script 웹 앱을 화면 가득 띄우는 페이지 (Apps Script 안내줄·여백 없이 쓰려고) -->
+<div class="sb"></div>
 <iframe id="app" title="한방쀼 일정공유" allow="clipboard-write"></iframe>
+<div class="key" id="key">
+  <form id="keyForm">
+    <h1>한방쀼 일정공유</h1>
+    <p>처음 한 번만 접속 키를 입력해주세요.</p>
+    <input id="keyIn" type="password" autocomplete="off" placeholder="접속 키" enterkeyhint="go">
+    <button type="submit">열기</button>
+  </form>
+</div>
 <script>
   // 주소 뒤 #k=키 로 열면 키를 이 기기에 기억 (키는 GitHub에 올라가지 않음)
   var APP='https://script.google.com/macros/s/AKfycbz5TyKPy5y78C5rgUsaSUwdsFUQES1jyzyNA-i1gaV8nKVyhaKbav7-KIFN-jiSoWam/exec';
+  function open_(k){document.getElementById('key').classList.remove('on');document.getElementById('app').src=APP+'?k='+encodeURIComponent(k)}
   var k=(location.hash.match(/k=([^&]+)/)||[])[1]||'';
   try{ if(k) localStorage.setItem('babyos.k',k); else k=localStorage.getItem('babyos.k')||''; }catch(e){}
-  document.getElementById('app').src=APP+'?k='+encodeURIComponent(k);
+  if(k) open_(k);
+  else document.getElementById('key').classList.add('on');
+  document.getElementById('keyForm').addEventListener('submit',function(e){
+    e.preventDefault();var v=document.getElementById('keyIn').value.trim();if(!v)return;
+    try{localStorage.setItem('babyos.k',v)}catch(x){}
+    open_(v);
+  });
 </script>
 </body>
 </html>

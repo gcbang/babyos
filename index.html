@@ -45,7 +45,7 @@
     <button type="submit">열기</button>
   </form>
 </div>
-<div class="pdf" id="pdf"><div class="box"><b id="pdfName"></b><p>파일에 저장하거나 카톡으로 바로 보낼 수 있어요.</p>
+<div class="pdf" id="pdf"><div class="box"><b id="pdfName"></b><p>사진·파일에 저장하거나 카톡으로 바로 보낼 수 있어요.</p>
   <button id="pdfShare">공유 · 저장</button><button id="pdfClose">닫기</button></div></div>
 <script>
   // 주소 뒤 #k=키 로 열면 키를 이 기기에 기억 (키는 GitHub에 올라가지 않음)
@@ -61,7 +61,7 @@
     if(!APP_ORIGIN.test(e.origin)||!e.data)return;
     if(e.data.babyos==='put'&&typeof e.data.data==='string'){try{localStorage.setItem('babyos.cache',e.data.data)}catch(x){}}
     else if(e.data.babyos==='reload'){if(k)open_(k)}
-    else if(e.data.babyos==='pdf'&&e.data.buf){pdfFile=new File([e.data.buf],e.data.name||'정산서.pdf',{type:'application/pdf'});
+    else if(e.data.babyos==='pdf'&&e.data.buf){pdfFile=new File([e.data.buf],e.data.name||'급여내역서.pdf',{type:e.data.type||'application/pdf'});
       document.getElementById('pdfName').textContent=pdfFile.name;document.getElementById('pdf').classList.add('on');
       if(e.source)e.source.postMessage({babyos:'pdfok'},e.origin)}   // 새 버전 배포됨 → 다시 열기
     else if(e.data.babyos==='get'){var v='';try{v=localStorage.getItem('babyos.cache')||''}catch(x){}if(v&&e.source)e.source.postMessage({babyos:'cache',data:v},e.origin)}
